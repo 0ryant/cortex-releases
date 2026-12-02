@@ -1,0 +1,27 @@
+# Corresponding source
+
+R1 ships Cortex under AGPL-3.0-or-later. The source and binaries are available from
+the same release tag without signing in.
+
+- [Matching source ZIP](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.0-r1/cortex-0.9.0-r1-source.zip)
+- [Public build receipt](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.0-r1/build-receipt.json)
+- [SHA-256 checksums](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.0-r1/SHA256SUMS.txt)
+
+Both binary archives use the same executable, built from the public `crtx`
+0.9.0 package at source baseline `0f0460797528284175779289094adca29ac2d44e`.
+The source ZIP includes all 17 exact Cortex crate archives, the pinned CLI
+lockfile within its crate, the toolchain and build recipe, license, and
+instructions for fetching the checksum-pinned dependency sources.
+
+The [Windows/WSL ZIP](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.0-r1/cortex-0.9.0-r1-windows-wsl-x86_64.zip)
+includes the corresponding PowerShell, Python, service and installation
+scripts as readable files under `integrations/soak09`. Check their hashes in
+`soak09-manifest.json`. The build receipt supplies the binary, source and
+packaging identities.
+
+## Rebuild or inspect
+
+Extract the source ZIP and follow its `README.md` for the exact build recipe.
+For everyday use, follow the [setup guide](docs/guides/CORTEX_0_9_USER_GUIDE.md).
+Report a problem with the source download through the [issue tracker](https://github.com/0ryant/cortex-releases/issues).
+The license is in [LICENSE](LICENSE).
