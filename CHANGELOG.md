@@ -1,5 +1,9 @@
 # Changelog
 
+## Cortex 0.9.0 for native Windows
+
+Tag `cortex-v0.9.0-windows` ships the standalone x86-64 Cortex CLI. The Chocolatey package pins this archive by SHA-256. The [Windows CLI guide](docs/WINDOWS_CLI.md) covers installing the CLI, connecting Codex or Claude Code, and carrying a reviewed project decision into a fresh chat.
+
 ## Cortex 0.9.0 R1
 
 Tag: `cortex-v0.9.0-r1`. The program reports version `0.9.0`; `r1` identifies this

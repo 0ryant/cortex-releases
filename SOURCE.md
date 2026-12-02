@@ -7,7 +7,7 @@ the same release tag without signing in.
 - [Public build receipt](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.0-r1/build-receipt.json)
 - [SHA-256 checksums](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.0-r1/SHA256SUMS.txt)
 
-Both binary archives use the same executable, built from the public `crtx`
+Both R1 binary archives use the same executable, built from the public `crtx`
 0.9.0 package at source baseline `0f0460797528284175779289094adca29ac2d44e`.
 The source ZIP includes all 17 exact Cortex crate archives, the pinned CLI
 lockfile within its crate, the toolchain and build recipe, license, and
@@ -18,6 +18,8 @@ includes the corresponding PowerShell, Python, service and installation
 scripts as readable files under `integrations/soak09`. Check their hashes in
 `soak09-manifest.json`. The build receipt supplies the binary, source and
 packaging identities.
+
+The [native Windows release](https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.0-windows) uses the same published crate source and locked dependency graph. Its build receipt identifies the Windows MSVC target and the archive and executable checksums. The Chocolatey package uses that exact Windows archive.
 
 ## Rebuild or inspect
 

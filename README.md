@@ -17,6 +17,7 @@ Use this experimental soak release on a fresh project and store. Stable 1.0 qual
 
 | Use | Download | Start here |
 | --- | --- | --- |
+| Standalone CLI on Windows with Codex or Claude Code | [Native Windows x86-64 ZIP](https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.0-windows) | [Windows CLI and Chocolatey](docs/WINDOWS_CLI.md) |
 | Protected project store, Codex MCP and hooks on Windows | [Windows/WSL x86-64 ZIP](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.0-r1/cortex-0.9.0-r1-windows-wsl-x86_64.zip) | [Setup guide](docs/guides/CORTEX_0_9_USER_GUIDE.md#start-a-fresh-windows-and-wsl-project) |
 | Ordinary CLI on Linux without building | [GNU/Linux x86-64 archive](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.0-r1/cortex-0.9.0-r1-x86_64-unknown-linux-gnu.tar.gz) | [Linux installation](docs/guides/CORTEX_0_9_USER_GUIDE.md#run-the-linux-portable-archive) |
 | Ordinary CLI built with Cargo | [crtx 0.9.0 on crates.io](https://crates.io/crates/crtx/0.9.0) | [Standalone quickstart](docs/QUICKSTART.md) |

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>cortex</id>
+    <version>0.9.0</version>
+    <packageSourceUrl>https://github.com/0ryant/cortex-releases/tree/cortex-v0.9.0-windows/packaging/chocolatey</packageSourceUrl>
+    <owners>0ryant</owners>
+    <title>Cortex CLI for AI agent memory</title>
+    <authors>Ryan Tilcock</authors>
+    <projectUrl>https://github.com/0ryant/cortex-releases</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/0ryant/cortex-releases@da00cfe0ba36a78a50bda680091028622d07bd28/assets/cortex.png</iconUrl>
+    <licenseUrl>https://github.com/0ryant/cortex-releases/blob/da00cfe0ba36a78a50bda680091028622d07bd28/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectSourceUrl>https://github.com/0ryant/cortex-releases/blob/main/SOURCE.md</projectSourceUrl>
+    <docsUrl>https://github.com/0ryant/cortex-releases/blob/main/docs/WINDOWS_CLI.md</docsUrl>
+    <bugTrackerUrl>https://github.com/0ryant/cortex-releases/issues</bugTrackerUrl>
+    <tags>cortex crtx windows cli ai-agent agent-memory mcp codex claude-code project-context durable-memory handoff context-engineering local-first knowledge-management</tags>
+    <summary>Give Codex and Claude Code durable project memory and reviewable context between chats.</summary>
+    <description><![CDATA[
+Cortex gives AI agents project memory between chats. Carry a release decision, a repository constraint, or an incident follow-up into the next conversation. Review the candidate against its source, accept the decision when it is ready to reuse, and ask where a recalled answer came from.
+
+## Install and connect
+
+This package installs the native x64 Windows `cortex` CLI. Chocolatey downloads the release ZIP, verifies its SHA-256, and puts `cortex` on PATH. The executable is unsigned. Agent setup and store initialization are separate steps.
+
+0.9.0 is the pilot release. Start with a fresh store and one project with a recurring handoff.
+
+In a fresh PowerShell session, run `cortex --version` and `cortex --print-config`. Check the paths before initializing. If you already use Cortex, choose a new absolute `CORTEX_DATA_DIR` for the trial and review any `CORTEX_DB_PATH` and `CORTEX_EVENT_LOG_PATH` overrides. Run `cortex init` and `cortex doctor --strict` using those settings.
+
+- **Codex.** Run `cortex connect codex` and add the printed MCP declaration to your active Codex configuration, then restart Codex.
+- **Claude Code.** Run `cortex connect claude-code` and add the printed MCP declaration to Claude Code, then restart the client.
+
+Use the same store settings for the terminal and the MCP process.
+
+## Carry one reviewed decision into a fresh chat
+
+Choose a real decision in a project source you can verify. For example, check the staging runbook before recording a candidate:
+
+```powershell
+cortex memory note "Run the staging health check before deploying" --source agent
+```
+
+Compare the candidate with the runbook, then run `cortex memory accept MEMORY_ID` with the ID returned by the note. Start a fresh chat in the same project and ask: "Use Cortex to find what we decided about staging. Show me the memory you used, and verify it against the staging runbook." In the terminal, `cortex memory search "staging health check" --explain` shows the matching memory and why it was returned.
+
+The separate [Windows/WSL bundle](https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.0-r1) sets up the protected Linux writer and its Codex hooks. See the [Windows CLI guide](https://github.com/0ryant/cortex-releases/blob/main/docs/WINDOWS_CLI.md) for this package's workflow.
+]]></description>
+    <releaseNotes>https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.0-windows</releaseNotes>
+    <dependencies>
+      <dependency id="vcredist140" version="[14.51.36247,)" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="tools\chocolateyinstall.ps1" target="tools" />
+  </files>
+</package>
