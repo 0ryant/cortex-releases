@@ -1,6 +1,6 @@
 # Changelog
 
-## Cortex 0.9.0 R1 — planned prerelease
+## Cortex 0.9.0 R1
 
 Tag: `cortex-v0.9.0-r1`. The program reports version `0.9.0`; `r1` identifies this
 corrected distribution.
