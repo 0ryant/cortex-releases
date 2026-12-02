@@ -4,7 +4,7 @@ Cortex gives local AI agents memory between coding chats. Start with one project
 
 ## Install the native CLI
 
-Once Chocolatey approves the package, run this in an elevated PowerShell window.
+Once Chocolatey approves the package, run this in an elevated PowerShell window. [Chocolatey package status](https://community.chocolatey.org/packages/cortex/0.9.0)
 
 ```powershell
 choco install cortex --version=0.9.0 -y
