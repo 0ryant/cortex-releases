@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "cortex": {
+      "command": "cortex",
+      "args": [
+        "serve",
+        "--profile",
+        "plugin"
+      ]
+    }
+  }
+}

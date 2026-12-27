@@ -1,0 +1,22 @@
+{
+  "name": "cortex",
+  "displayName": "Cortex",
+  "version": "0.9.3",
+  "description": "Pick up a project where you left it. Find a recorded decision, verify a cited passage and leave a note for review in your local Cortex store.",
+  "author": {
+    "name": "Algol"
+  },
+  "homepage": "https://github.com/0ryant/cortex-releases/blob/main/docs/plugins/README.md",
+  "license": "AGPL-3.0-or-later",
+  "keywords": [
+    "developer-tools",
+    "project-memory",
+    "provenance",
+    "handover"
+  ],
+  "icon": "./cortex.png",
+  "supportUrl": "https://github.com/0ryant/cortex-releases/issues",
+  "documentationUrl": "https://github.com/0ryant/cortex-releases/blob/main/docs/plugins/README.md",
+  "privacyPolicyUrl": "https://github.com/0ryant/cortex-releases/blob/main/docs/plugins/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/0ryant/cortex-releases/blob/main/docs/plugins/TERMS.md"
+}
