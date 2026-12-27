@@ -2,97 +2,65 @@
 
 <img src="assets/cortex.png" alt="Cortex" width="96">
 
-Cortex gives AI agents project context and durable memory between chats. Start
-with one small project, index a few useful sources, and check whether the next
-chat recalls the right decision with a source you can verify.
+Cortex helps you pick up a project in a new coding chat. Save a decision,
+keep its source nearby and check that your next assistant can explain it.
+Start with one project and a decision you already know how to verify.
 
-This repository contains public release documentation. Release assets include
-portable binaries, installation helpers, checksums and matching source. The
-development repository and its history remain separate.
+**Available to download · 0.9.0 prerelease**
 
-## Cortex 0.9.0 R1
+**In development · 0.9.3** includes a [Claude Code plugin preview](plugins/claude/README.md).
+The preview needs the matching 0.9.3 CLI. Installing 0.9.0 will not enable it.
 
-The first public prerelease is **[cortex-v0.9.0-r1](https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.0-r1)**.
-Use this experimental soak release on a fresh project and store. Stable 1.0 qualification is in progress.
+## Choose a download
 
-| Use | Download | Start here |
+| What you want to do | Download | Instructions |
 | --- | --- | --- |
-| Standalone CLI on Windows with Codex or Claude Code | [Native Windows x86-64 ZIP](https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.0-windows) | [Windows CLI and Chocolatey](docs/WINDOWS_CLI.md) |
-| Protected project store, Codex MCP and hooks on Windows | [Windows/WSL x86-64 ZIP](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.0-r1/cortex-0.9.0-r1-windows-wsl-x86_64.zip) | [Setup guide](docs/guides/CORTEX_0_9_USER_GUIDE.md#start-a-fresh-windows-and-wsl-project) |
-| Ordinary CLI on Linux without building | [GNU/Linux x86-64 archive](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.0-r1/cortex-0.9.0-r1-x86_64-unknown-linux-gnu.tar.gz) | [Linux installation](docs/guides/CORTEX_0_9_USER_GUIDE.md#run-the-linux-portable-archive) |
-| Ordinary CLI built with Cargo | [crtx 0.9.0 on crates.io](https://crates.io/crates/crtx/0.9.0) | [Standalone quickstart](docs/QUICKSTART.md) |
+| Install with Chocolatey on Windows x64 | [Approved Cortex 0.9.0 package](https://community.chocolatey.org/packages/cortex/0.9.0) | [Installation and PATH checks](docs/WINDOWS_CLI.md#install-the-native-cli) |
+| Use the standalone CLI on Windows x64 | [Native ZIP and checksums](https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.0-windows) | [Windows CLI and Chocolatey](docs/WINDOWS_CLI.md) |
+| Run the CLI on Linux x64 | [Linux archive](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.0-r1/cortex-0.9.0-r1-x86_64-unknown-linux-gnu.tar.gz) | [Portable installation](docs/guides/CORTEX_0_9_USER_GUIDE.md#run-the-linux-portable-archive) |
+| Use a separate writer and Codex hooks on Windows | [Windows/WSL kit](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.0-r1/cortex-0.9.0-r1-windows-wsl-x86_64.zip) | [Fresh project setup](docs/guides/CORTEX_0_9_USER_GUIDE.md#start-a-fresh-windows-and-wsl-project) |
+| Build the standalone 0.9.0 CLI | [crtx on crates.io](https://crates.io/crates/crtx/0.9.0) | [Standalone quickstart](docs/QUICKSTART.md) |
 
-Recommended hosts are Ubuntu 24.04 x64 for the Linux archive, and Windows 11 x64
-with PowerShell 7.4+, Python 3 and Ubuntu 24.04 on WSL2 with systemd for the
-protected profile. The protected installer creates a separate non-login writer
-and stores its data on native ext4. Existing Cortex stores are not adopted or
-migrated by that setup. Cargo installation alone does not provision this profile.
+Check the SHA-256 against the file on the matching release page before
+extracting. The [R1 downloads](https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.0-r1)
+report `0.9.0`. R1 identifies the packaging revision.
 
-For a source installation, use Rust 1.98 or later, a native C/C++ toolchain and
-CMake. On Windows, use the MSVC toolchain and Visual Studio C++ Build Tools.
+**Already running Cortex?** Follow the [side-by-side pilot](docs/QUICKSTART.md#side-by-side-pilot-for-an-existing-installation)
+before opening a store. Keep the old executable, data and client settings
+together. Even a read command can open a database and apply migrations.
 
-```sh
-cargo install crtx --version 0.9.0 --locked
-cortex --version
-cortex --print-config
-```
+## Try one handoff
 
-Before initializing, choose and check a fresh data location if Cortex is already
-installed. Follow the quickstart for the ordinary CLI; follow the Windows/WSL
-setup guide for the protected store.
+1. Start with the [quickstart](docs/QUICKSTART.md) and a fresh store. Use
+   invented data. Verify which executable and directory the client selected.
+2. Record a project decision with the reason and the file you checked. If
+   an agent proposed the note, review it before accepting it.
+3. Open a new chat and ask “Which check do we run before deploying, and
+   where can I verify it?” Compare the answer with the file. Change one
+   fact and see whether you can spot and correct stale advice.
 
-## Verify the download
+For repeated work, use the [daily guide](docs/guides/CORTEX_0_9_DAILY_USE.md).
+The [Windows/WSL profile](integrations/soak09/README.md) isolates the writer
+under a separate account. This does not encrypt stored data. Keep data
+and backups on private, encrypted storage. Your AI client can send
+returned text to its provider.
 
-Download [SHA256SUMS.txt](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.0-r1/SHA256SUMS.txt)
-from the same tag. Verify the selected archive before extracting or running it.
-On Linux, with the archive and checksum file in the same directory:
+## Plugin preview
 
-```sh
-grep '  cortex-0\.9\.0-r1-x86_64-unknown-linux-gnu\.tar\.gz$' SHA256SUMS.txt |
-  sha256sum --check --strict
-```
+Read the [three workflows and limitations](docs/plugins/README.md) before
+trying the Claude Code package. The public files let you inspect the
+integration. Directory approval and the matching binary release are
+separate steps. The [research results](docs/plugins/BENCHMARKS.md) explain
+which models and datasets produced the scores.
 
-On Windows, compare this result with the matching line in `SHA256SUMS.txt`:
+[Privacy](docs/plugins/PRIVACY.md) · [Terms](docs/plugins/TERMS.md) ·
+[Changes by version](CHANGELOG.md) · [Source and rebuild instructions](SOURCE.md) ·
+[Licence](LICENSE) · [Release checklist](RELEASE-CHECKLIST.md)
 
-```powershell
-Get-FileHash -Algorithm SHA256 .\cortex-0.9.0-r1-windows-wsl-x86_64.zip
-```
+This repository holds release files and their documentation. Development
+takes place in `0ryant/cortex`. Use the matching public source archive to
+rebuild a released executable.
 
-The executables are unsigned. Verify the archive digest before use. The public [build receipt](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.0-r1/build-receipt.json)
-binds the published binary to its source, build settings and checks.
-
-## Get value from it
-
-Read [Get value from Cortex 0.9.0](docs/guides/CORTEX_0_9_DAILY_USE.md) for a first
-source-recall exercise and a decision that survives a new chat. Ask for citations,
-review candidates before acceptance, and refresh indexed sources when they change.
-New projects can answer from indexed files before they have accepted memories.
-
-The protected profile has scoped context, capture, controls, status, jobs,
-startup capsule, active-memory reads and restrictive source-index revocation.
-Memory acceptance/editing and Rules administration use the offline operator
-routes with the selected service stopped. Capture and retrieval do not promote
-observations into approved Rules or execution authority. A startup capsule can
-include existing locally approved Rules after fresh verification.
-
-Codex configuration and hooks must be reviewed, loaded and trusted in the actual
-client. A staging command or protocol check does not prove that the user's chat
-is connected or that its hooks run. Use the setup guide's verification steps.
-
-## Source, support and release scope
-
-- [Corresponding source and build information](SOURCE.md)
-- [Release changes](CHANGELOG.md)
-- [Publisher checklist](RELEASE-CHECKLIST.md)
-- [Project and offline operator commands](integrations/soak09/README.md)
-- [Install and packaging issues](https://github.com/0ryant/cortex-releases/issues)
-
-Report the release tag, platform, client version and a content-free error when
-possible. Do not attach stores, transcripts, credentials or private documents.
-This prerelease is distributed through GitHub archives and the standalone Cargo
-package; it does not advertise APT, DNF or Chocolatey installation channels.
-
-## License
-
-Cortex 0.9.0 is **AGPL-3.0-or-later**. See [LICENSE](LICENSE), the source offer and
-third-party notices supplied with the matching source archive.
+For help, [search public issues](https://github.com/0ryant/cortex-releases/issues).
+Use a made-up example and versions if you post. Keep personal information,
+credentials, logs, stores and project files off the issue tracker.

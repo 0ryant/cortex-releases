@@ -14,35 +14,39 @@
     <projectSourceUrl>https://github.com/0ryant/cortex-releases/blob/main/SOURCE.md</projectSourceUrl>
     <docsUrl>https://github.com/0ryant/cortex-releases/blob/main/docs/WINDOWS_CLI.md</docsUrl>
     <bugTrackerUrl>https://github.com/0ryant/cortex-releases/issues</bugTrackerUrl>
-    <tags>cortex crtx windows cli ai-agent agent-memory mcp codex claude-code project-context durable-memory handoff context-engineering local-first knowledge-management</tags>
-    <summary>Give Codex and Claude Code durable project memory and reviewable context between chats.</summary>
+    <tags>cortex crtx windows x64 cli ai-agent agent-memory mcp model-context-protocol codex claude-code cursor project-context durable-memory handoff local-first</tags>
+    <summary>Save project decisions locally, review assistant notes and recall them in Codex, Claude Code or Cursor.</summary>
     <description><![CDATA[
-Cortex gives AI agents project memory between chats. Carry a release decision, a repository constraint, or an incident follow-up into the next conversation. Review the candidate against its source, accept the decision when it is ready to reuse, and ask where a recalled answer came from.
+Pick up a project in a new coding chat. Cortex can bring back a decision, show which memory supplied it and explain why it was returned. Try it on a staging handoff using a made-up runbook.
 
-## Install and connect
+## What this package installs
 
-This package installs the native x64 Windows `cortex` CLI. Chocolatey downloads the release ZIP, verifies its SHA-256, and puts `cortex` on PATH. The executable is unsigned. Agent setup and store initialization are separate steps.
+Chocolatey installs the standalone **Cortex 0.9.0 CLI for Windows x64**. It checks the SHA-256 of the Windows release ZIP before extraction and adds a command to PATH. The executable is unsigned. You choose the store and connect each client separately.
 
-0.9.0 is the pilot release. Start with a fresh store and one project with a recurring handoff.
+**Already running Cortex?** Read the [side-by-side pilot](https://github.com/0ryant/cortex-releases/blob/main/docs/QUICKSTART.md#side-by-side-pilot-for-an-existing-installation) before installing or opening a store. Even a read command can apply migrations. Keep your working executable, data and client settings together.
 
-In a fresh PowerShell session, run `cortex --version` and `cortex --print-config`. Check the paths before initializing. If you already use Cortex, choose a new absolute `CORTEX_DATA_DIR` for the trial and review any `CORTEX_DB_PATH` and `CORTEX_EVENT_LOG_PATH` overrides. Run `cortex init` and `cortex doctor --strict` using those settings.
+The [Windows/WSL R1 kit](https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.0-r1) is a separate download with a dedicated writer and Codex hooks. The 0.9.3 plugins and encrypted vault are in development and require a matching preview build. The 0.9.0 stores are plaintext. Keep data and backups on private, encrypted storage.
 
-- **Codex.** Run `cortex connect codex` and add the printed MCP declaration to your active Codex configuration, then restart Codex.
-- **Claude Code.** Run `cortex connect claude-code` and add the printed MCP declaration to Claude Code, then restart the client.
+## Try one decision
 
-Use the same store settings for the terminal and the MCP process.
+For a first installation, open a fresh, non-elevated PowerShell window. Run `Get-Command cortex -All`, `cortex --version` and `cortex --print-config`. Confirm 0.9.0 and fresh paths for `data_dir`, `db_path` and `event_log_path`. If you set `CORTEX_CONFIG`, also check its path under `env`. Verify these settings before running `cortex init` and `cortex doctor --strict`.
 
-## Carry one reviewed decision into a fresh chat
-
-Choose a real decision in a project source you can verify. For example, check the staging runbook before recording a candidate:
+Simulate an assistant proposing a check from the example runbook.
 
 ```powershell
 cortex memory note "Run the staging health check before deploying" --source agent
+cortex memory list --status candidate
 ```
 
-Compare the candidate with the runbook, then run `cortex memory accept MEMORY_ID` with the ID returned by the note. Start a fresh chat in the same project and ask: "Use Cortex to find what we decided about staging. Show me the memory you used, and verify it against the staging runbook." In the terminal, `cortex memory search "staging health check" --explain` shows the matching memory and why it was returned.
+Check the wording. Replace `MEMORY_ID` with the returned ID and run `cortex memory accept MEMORY_ID` to approve the candidate. Verify it with `cortex memory search "staging health check" --explain`.
 
-The separate [Windows/WSL bundle](https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.0-r1) sets up the protected Linux writer and its Codex hooks. See the [Windows CLI guide](https://github.com/0ryant/cortex-releases/blob/main/docs/WINDOWS_CLI.md) for this package's workflow.
+## Connect a coding assistant
+
+Choose `cortex connect codex`, `cortex connect claude-code` or `cortex connect cursor`. Review the printed MCP declaration, give the client the same store settings as your shell, merge the declaration and restart the client.
+
+In a fresh chat, ask “Use Cortex to find our decision about staging. Show the memory ID and check it against the current runbook.” Compare the ID to the one you accepted. A connected app can send returned text to its model provider. Keep credentials and customer data out of this trial.
+
+[Windows setup and troubleshooting](https://github.com/0ryant/cortex-releases/blob/main/docs/WINDOWS_CLI.md) · [Standalone quickstart](https://github.com/0ryant/cortex-releases/blob/main/docs/QUICKSTART.md)
 ]]></description>
     <releaseNotes>https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.0-windows</releaseNotes>
     <dependencies>

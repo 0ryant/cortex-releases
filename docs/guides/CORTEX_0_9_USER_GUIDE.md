@@ -1,20 +1,25 @@
 # Cortex 0.9.0 user guide
 
-Cortex 0.9.0 is the soak release. Start with a fresh store, try it on a small project, and keep your existing Cortex data. Once setup is complete, use [Get value from Cortex 0.9.0](CORTEX_0_9_DAILY_USE.md) for a first recall exercise and a repeatable handoff workflow.
+**0.9.0 is the published prerelease.** R1 is a packaging revision that still reports version 0.9.0. Start with a fresh store and one invented runbook. Use [Get value from Cortex 0.9.0](CORTEX_0_9_DAILY_USE.md) to check a handoff in a new chat.
+
+The R1 Windows/WSL profile protects writes through a dedicated Linux account. Both 0.9.0 stores keep data in plaintext. Keep stores, plans and backups on private, encrypted storage. The [0.9.3 plugin and encrypted vault preview](../plugins/README.md) needs a separate, unpublished build.
+
+If you already use Cortex, start with the [side-by-side pilot](../QUICKSTART.md#side-by-side-pilot-for-an-existing-installation) before installing or opening any store. Keep the existing agent configuration pinned to its working binary and store.
 
 | I want to | Choose |
 | --- | --- |
 | Build and install the ordinary `cortex` CLI with Cargo | [crates.io](https://crates.io/crates/crtx/0.9.0) |
 | Run the ordinary CLI on Linux without a build | `cortex-0.9.0-r1-x86_64-unknown-linux-gnu.tar.gz` |
-| Use the protected project store, Codex MCP and hooks on Windows | Assisted Windows/WSL pilot |
+| Run the standalone Windows CLI | [Native Windows ZIP](../WINDOWS_CLI.md) |
+| Use a separate project writer, Codex MCP and hooks on Windows | [Windows/WSL R1 pilot](#start-a-fresh-windows-and-wsl-project) |
 
-Get the archives and checksums from the [Cortex 0.9.0 R1 release](https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.0-r1). Use the Windows/WSL R1 bundle for a fresh protected pilot. It includes the writer and Codex setup fixes. Keep each binary with its own installation instructions and manifest.
+Get the Linux and Windows/WSL archives and checksums from the [Cortex 0.9.0 R1 release](https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.0-r1). Use the Windows/WSL R1 bundle for a fresh protected pilot. It includes the writer and Codex setup fixes. Keep each binary with its own installation instructions and manifest.
 
 ## Install the ordinary CLI
 
 ### Build from crates.io
 
-Use Rust 1.98 or later and a native C/C++ toolchain. On Windows use the MSVC Rust toolchain and Visual Studio C++ Build Tools with CMake available. The registry build enables AWS-LC's prebuilt NASM option for Windows. Cargo builds the `crtx` package and installs the `cortex` executable.
+Use Rust 1.98 or later and a native C/C++ toolchain. Have CMake available. On Windows use the MSVC Rust toolchain and Visual Studio C++ Build Tools. The registry build enables AWS-LC's prebuilt NASM option for Windows. Cargo builds the `crtx` package and installs the `cortex` executable. These commands assume a first installation.
 
 ```sh
 rustc --version
@@ -22,7 +27,7 @@ cargo install crtx --version 0.9.0 --locked
 cortex --version
 ```
 
-If the terminal cannot find `cortex`, add the Cargo bin directory to `PATH` or open a new shell after installing Rust. Before running `cortex init`, inspect `cortex --print-config` and choose a fresh data and configuration location if you already use Cortex. For a walkthrough of the ordinary memory loop, see the [Cortex quickstart](../QUICKSTART.md).
+If the terminal cannot find `cortex`, add the Cargo bin directory to `PATH` or open a new shell after installing Rust. Before running `cortex init`, inspect `cortex --print-config` and confirm that `data_dir`, `db_path` and `event_log_path` point to fresh locations. If you set `CORTEX_CONFIG`, also check its path under `env`. For a walkthrough of the ordinary memory loop, see the [Cortex quickstart](../QUICKSTART.md).
 
 ### Run the Linux portable archive
 
@@ -30,33 +35,26 @@ The archive is for x86-64 GNU/Linux and was exercised on Ubuntu 24.04. Download 
 
 ```sh
 grep '  cortex-0\.9\.0-r1-x86_64-unknown-linux-gnu\.tar\.gz$' SHA256SUMS.txt |
-  sha256sum --check --strict && tar -xzf cortex-0.9.0-r1-x86_64-unknown-linux-gnu.tar.gz
-cd cortex-0.9.0-r1-x86_64-unknown-linux-gnu
-./cortex --version
+  sha256sum --check --strict
 ```
 
-Continue only after the checksum prints `OK`. To try the CLI with isolated configuration and data, choose a fresh private directory. Run these commands from the extracted directory.
+Stop unless the correct archive prints `OK`. In an empty extraction directory with that archive, run the following.
 
 ```sh
-trial_dir=$(mktemp -d)
-(
-  unset CORTEX_WRITER_PROFILE CORTEX_DATA_DIR CORTEX_DB_PATH CORTEX_EVENT_LOG_PATH CORTEX_CONFIG
-  export XDG_CONFIG_HOME="$trial_dir/config" XDG_DATA_HOME="$trial_dir/data"
-  ./cortex --print-config
-  ./cortex init
-  ./cortex doctor --strict
-)
+tar -xzf cortex-0.9.0-r1-x86_64-unknown-linux-gnu.tar.gz &&
+  cd cortex-0.9.0-r1-x86_64-unknown-linux-gnu &&
+  ./cortex --version
 ```
 
-Save the `trial_dir` path if you want to return to that store. The same CLI can print a standard MCP declaration with `cortex connect codex`. Use the Windows route below for the protected soak profile and its six-hook Codex setup.
+Confirm 0.9.0. Keep this shell open and use the [Bash trial steps](../QUICKSTART.md#side-by-side-pilot-for-an-existing-installation), setting `trial_exe="$PWD/cortex"` in the extracted directory. Save the trial paths privately. Use `cortex09 connect codex` for a standard MCP declaration with this binary. For the dedicated writer and six-hook setup, use the Windows/WSL route below.
 
 ## Start a fresh Windows and WSL project
 
-Use Windows 11 x64, PowerShell 7.4 or later, Python 3 on Windows and Ubuntu 24.04 running as WSL2. Ubuntu needs systemd, Python 3 and a normal default Linux user. The installer makes the protected store in the distro's native ext4 filesystem and creates a separate non-login writer account. Your working files can stay in your Windows workspace. [Microsoft WSL systemd setup](https://learn.microsoft.com/en-us/windows/wsl/systemd)
+Choose this route instead of the ordinary CLI when you want Codex to use a separate project writer. Use Windows 11 x64, PowerShell 7.4 or later, Python 3 on Windows and Ubuntu 24.04 running as WSL2. Ubuntu needs systemd, Python 3 and a normal default Linux user. The installer makes the protected store in the distro's native ext4 filesystem and creates a separate non-login writer account. Your working files can stay in your Windows workspace. [Microsoft WSL systemd setup](https://learn.microsoft.com/en-us/windows/wsl/systemd)
 
 1. Download the Windows/WSL R1 ZIP and its matching checksum from the release. In PowerShell, run `Get-FileHash -Algorithm SHA256 .\cortex-0.9.0-r1-windows-wsl-x86_64.zip` with the filename you received and compare the result with the supplied checksum before extracting it.
 2. Extract the verified ZIP inside Ubuntu and enter its `cortex-0.9.0` directory. Keep a Windows-accessible copy of the extracted package for the Windows staging commands. If needed, use `chmod u+x bin/cortex` on the Linux copy.
-3. Run the following in Ubuntu as your regular Linux user. Replace the distro name if `wsl --list --verbose` shows a different name for your Ubuntu 24.04 instance. Make the install plan first and review its paths and writer hash. Run `--apply` once for this new instance.
+3. Run the following in Ubuntu as your regular Linux user. Replace the distro name if `wsl --list --verbose` shows a different name for your Ubuntu 24.04 instance. Make the install plan first and review its paths and writer hash. The first command sequence only prepares the plan.
 
 ```bash
 client=$(id -un)
@@ -65,15 +63,20 @@ writer_sha=$(python3 -c 'import json; print(json.load(open("soak09-manifest.json
 install_args=(--instance trial --distro Ubuntu-24.04 --client-user "$client"
   --writer-binary "$writer" --writer-sha256 "$writer_sha")
 python3 integrations/soak09/install.py "${install_args[@]}"
+```
+
+Stop if the plan names an existing store or the wrong user, distro or writer. Once satisfied, use the same Ubuntu shell to apply the plan once and enable the service.
+
+```bash
 sudo --preserve-env=WSL_DISTRO_NAME,WSL_INTEROP python3 integrations/soak09/install.py "${install_args[@]}" --apply
 sudo systemctl enable --now cortex-soak09-trial.service
 ```
 
-Keep the reported store ID and installation manifest. Open a new Ubuntu shell after apply so you have the new socket group. If you plan to index scanned PDFs, install Ubuntu's `poppler-utils` and `tesseract-ocr` packages.
+Keep the reported store ID and installation manifest private. Open a new Ubuntu shell after apply so you have the new socket group. If you plan to index scanned PDFs, install Ubuntu's `poppler-utils` and `tesseract-ocr` packages.
 
 ### Add your first project
 
-Open PowerShell in the Windows copy of the extracted package. Set `$client` to the Ubuntu username printed by `id -un` and `$workspace` to the Windows folder you'll open in Codex.
+Open PowerShell in the Windows copy of the extracted package. Set `$client` to the Ubuntu username printed by `id -un` and `$workspace` to the Windows folder you will open in Codex. For the first trial, put one invented `runbook.md` there. Keep the extracted package outside that folder.
 
 ```powershell
 $client = 'developer'
@@ -90,7 +93,7 @@ Doctor should return your expected store identity. Then follow the [Windows proj
 
 ## Connect Codex and review the hooks
 
-In the same Windows PowerShell session, with `$client`, `$workspace` and `$project` set, stage a setup in a fresh directory. Keep that directory after setup because the generated declarations refer to its absolute launcher paths.
+In the same Windows PowerShell session, with `$client`, `$workspace` and `$project` set, stage a setup in a fresh directory. For a trial without new session capture, include `--no-retain` on the `stage-client.py` command before running it. Keep that directory after setup because the generated declarations refer to its absolute launcher paths.
 
 Use the [updated staging script in the Windows/WSL ZIP](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.0-r1/cortex-0.9.0-r1-windows-wsl-x86_64.zip) (extract `integrations/soak09/stage-client.py`). Set `$sourceRoot` to the package or checkout containing that corrected script. The original Windows/WSL ZIP's staging script can generate a command that exits with code 1 when Codex runs it through PowerShell. The corrected `commandWindows` value starts with `&` followed by the quoted path to PowerShell.
 
@@ -102,11 +105,16 @@ python (Join-Path $sourceRoot 'integrations\soak09\stage-client.py') --instance 
   --session-id trial-mcp --host-workspace-root $workspace --output-dir $stage
 Get-Content (Join-Path $stage 'NEXT-STEPS.md')
 Get-Content (Join-Path $stage 'binding-command.json')
+```
+
+Check the project ID, workspace and user in the generated files. Once the binding matches, apply it and inspect the MCP plan.
+
+```powershell
 pwsh -NoProfile -File (Join-Path $stage 'launch-client.ps1') -CommandFile (Join-Path $stage 'binding-command.json')
 pwsh -NoProfile -File (Join-Path $stage 'launch-mcp.ps1') -CommandFile (Join-Path $stage 'mcp-command.json') -PlanOnly
 ```
 
-Stage with `--no-retain` if you want to try MCP reads while suppressing capture. Choose the exact Codex workspace folder when staging. Native hooks check the saved project binding before using the store.
+Even with `--no-retain`, existing project imports and reports remain on disk. Codex can send retrieved text to its model provider. Keep customer information, credentials and private records out of the trial. Choose the exact Codex workspace folder when staging. Native hooks check the saved project binding before using the store.
 
 1. Back up the Codex files you plan to change. The active Codex home is `CODEX_HOME` when set and normally `$HOME\.codex` on Windows. Review `codex-config.toml` from staging and merge the `cortex_soak09_trial` block into the active `config.toml`. Copy the two staged `cortex-soak09-*` Skill directories into the Codex home's `skills` directory if you want the guided workflows.
 2. Review `codex-hooks.json` and its `hook-commands` files. Merge its Cortex groups into the active `hooks.json`, keeping other groups intact. If you already have the same six Cortex hooks for this workspace, replace their reviewed definitions to avoid duplicate runs. The generated Windows command should point to the staged launcher and matching event metadata.
@@ -137,6 +145,8 @@ Stage with `--no-retain` if you want to try MCP reads while suppressing capture.
 
 ## Troubleshooting and recovery
 
+Run these checks on your own machine. Keep the database, logs, command files, store IDs and installation manifest private. No diagnostic upload is required.
+
 ### WSL or the service does not start
 
 From Windows, check WSL before changing Cortex. If `/usr/bin/true` times out, diagnose the selected distro and let it start before retrying the Cortex launcher. [Microsoft WSL troubleshooting](https://learn.microsoft.com/en-us/windows/wsl/troubleshooting)
@@ -153,7 +163,7 @@ If WSL responds but the service is failing, inspect `sudo journalctl -u cortex-s
 
 ### The store marker is rejected after a restart
 
-The original ZIP checks the Linux device number, which WSL can change between boots. Preserve the store, installation manifest and service logs. Ask the release maintainer for the matching pinned writer update and assisted recovery so they can verify the original filesystem and store before restarting. Leave the SQLite database, event log and marker untouched by hand. Reinstalling the original ZIP against the existing path cannot repair the marker.
+The original ZIP checks the Linux device number, which WSL can change between boots. Preserve the store, installation manifest and service logs. Have the local operator verify the original filesystem, store identity and matching pinned writer update before restarting. Leave the SQLite database, event log and marker untouched by hand. Reinstalling the original ZIP against the existing path cannot repair the marker.
 
 ### Export and restore a protected store
 

@@ -1,7 +1,43 @@
 # Release checklist
 
-This checklist covers the public Cortex 0.9.0 R1 distribution. Preparation does
-not publish a release or qualify stable 1.0.
+Use this checklist when updating `0ryant/cortex-releases`. Keep Rust code,
+engineering history, review fixtures and build logs in the development
+repository or a private workspace. Attach corresponding source to each
+binary release. Keep the instructions for existing downloads in place
+until replacements are published and verified.
+
+## Documentation or plugin preview
+
+- [ ] Identify the target commit and enumerate changed paths. Review the
+      page links, changelog, licence, artwork and package contents.
+- [ ] Label each version by availability. Readers should know which CLI
+      to use, whether it ships with the plugin and where its data lives.
+- [ ] Confirm relative links and anchors, then check the published files
+      in a signed-out session. Compare the public bytes to the reviewed copy.
+- [ ] Validate the Claude directory package from a clean checkout. Keep
+      vendor submission, approval and marketplace publication separate.
+- [ ] Verify any score against the published methodology and label
+      research results separately from plugin and release tests.
+- [ ] Keep prompts, keys, personal paths, reviewer-only material and
+      diagnostic captures out of the distribution tree.
+
+## Check all three distribution channels
+
+| Surface | Check independently |
+| --- | --- |
+| GitHub | Confirm the intended tag, files, licence, checksums, matching source and fresh install instructions. Test public links signed out. |
+| crates.io | Confirm the current `crtx` version, rendered README, public homepage, dependency versions and a locked install in an isolated root. The executable is `cortex`. |
+| Chocolatey | Confirm moderation status, installer checksum and dependency floor. Inspect the packed `iconUrl` and load the gallery image on the exact version page. Test the shim and executable version. |
+
+A documentation commit changes GitHub. A new registry README or gallery
+description needs an authorised package update. Use the matching release
+tag to inspect what shipped. Keep the descriptions in the working tree
+ready for the next package.
+
+## Binary release
+
+The following steps record the 0.9.0 R1 packaging contract. For a new
+version, first agree the target names, platforms and source identities.
 
 ## Prepare the exact release
 

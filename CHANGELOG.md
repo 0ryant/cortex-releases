@@ -1,6 +1,31 @@
 # Changelog
 
+Use [the downloads table](README.md#choose-a-download) to match a guide
+to the executable you have. The R1 kit, the native Windows ZIP and the
+plugin preview have different requirements.
+
+## 0.9.3 preview · no binary release yet
+
+- Algol published the [Claude Code plugin files](plugins/claude/README.md)
+  for inspection. They need a matching 0.9.3 CLI. No directory listing or
+  automatic update accompanies this preview.
+- [Resume, Inspect and Note](docs/plugins/README.md) cover different jobs.
+  Resume checks decisions against human sources. Inspect opens an exact
+  public passage. Note queues a suggestion for local review. Acceptance
+  keeps its original authorship.
+- Read [how data moves](docs/plugins/PRIVACY.md), the [terms](docs/plugins/TERMS.md)
+  and the [benchmark methods and limitations](docs/plugins/BENCHMARKS.md).
+  Research scores describe specific runs with their own readers and judges.
+- Work planned for 0.9.2 rolls into 0.9.3. Keep 0.9.0 stores separate
+  while trying later builds. The [side-by-side instructions](docs/QUICKSTART.md#side-by-side-pilot-for-an-existing-installation)
+  explain how to isolate the executable, data and client settings.
+
 ## Cortex 0.9.0 for native Windows
+
+The [Chocolatey package](https://community.chocolatey.org/packages/cortex/0.9.0)
+was approved on 4 December 2026. Its listing and the
+[crates.io CLI](https://crates.io/crates/crtx/0.9.0) describe separate
+install routes. Changes to these guides do not replace either package.
 
 Tag `cortex-v0.9.0-windows` ships the standalone x86-64 Cortex CLI. The Chocolatey package pins this archive by SHA-256. The [Windows CLI guide](docs/WINDOWS_CLI.md) covers installing the CLI, connecting Codex or Claude Code, and carrying a reviewed project decision into a fresh chat.
 

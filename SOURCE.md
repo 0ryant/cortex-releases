@@ -1,5 +1,20 @@
 # Corresponding source
 
+Match the source to the tag printed on the download page. The GitHub
+buttons labelled **Source code** archive this distribution repository.
+For the Rust application use the named source ZIP below.
+
+| What you have | Where to look |
+| --- | --- |
+| 0.9.0 Linux or Windows/WSL R1 | [R1 source and checksums](#cortex-090-r1) |
+| Native 0.9.0 Windows ZIP | [Windows receipt and source mapping](#native-windows) |
+| Claude Code preview | [Plugin files](plugins/claude/README.md). The preview does not bundle an application executable. |
+
+Product development belongs in `0ryant/cortex`. You can access the public
+release archives without access to that repository.
+
+## Cortex 0.9.0 R1
+
 R1 ships Cortex under AGPL-3.0-or-later. The source and binaries are available from
 the same release tag without signing in.
 
@@ -18,6 +33,14 @@ includes the corresponding PowerShell, Python, service and installation
 scripts as readable files under `integrations/soak09`. Check their hashes in
 `soak09-manifest.json`. The build receipt supplies the binary, source and
 packaging identities.
+
+## Native Windows
+
+[Chocolatey 0.9.0](https://community.chocolatey.org/packages/cortex/0.9.0)
+installs the native Windows archive. Use the
+[tagged Chocolatey source](https://github.com/0ryant/cortex-releases/tree/cortex-v0.9.0-windows/packaging/chocolatey)
+to inspect the published installer. The description on the development
+branch can change before the next package release.
 
 The [native Windows release](https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.0-windows) uses the same published crate source and locked dependency graph. Its build receipt identifies the Windows MSVC target and the archive and executable checksums. The Chocolatey package uses that exact Windows archive.
 
