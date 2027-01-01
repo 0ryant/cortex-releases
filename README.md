@@ -6,18 +6,20 @@ Cortex helps you pick up a project in a new coding chat. Save a decision,
 keep its source nearby and check that your next assistant can explain it.
 Start with one project and a decision you already know how to verify.
 
-**Available to download · 0.9.0 prerelease**
-
-**In development · 0.9.3** includes a [Claude Code plugin preview](plugins/claude/README.md).
-The preview needs the matching 0.9.3 CLI. Installing 0.9.0 will not enable it.
+**Available to download · [0.9.3 prerelease](docs/CORTEX_0_9_3.md)** for Windows x64
+and Linux x86-64. It adds an optional encrypted store and the
+[Claude Code plugin](plugins/claude/README.md). The 0.9.0 downloads remain
+available. Once 0.9.3 opens a 0.9.0 store, 0.9.0 cannot open it again, so
+[back up first](docs/CORTEX_0_9_3.md#upgrade-from-090).
 
 ## Choose a download
 
 | What you want to do | Download | Instructions |
 | --- | --- | --- |
+| Install or upgrade to 0.9.3 on Windows x64 or Linux x86-64 | [0.9.3 files and checksums](https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.3) | [Install, upgrade and go back](docs/CORTEX_0_9_3.md) |
 | Install with Chocolatey on Windows x64 | [Approved Cortex 0.9.0 package](https://community.chocolatey.org/packages/cortex/0.9.0) | [Installation and PATH checks](docs/WINDOWS_CLI.md#install-the-native-cli) |
-| Use the standalone CLI on Windows x64 | [Native ZIP and checksums](https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.0-windows) | [Windows CLI and Chocolatey](docs/WINDOWS_CLI.md) |
-| Run the CLI on Linux x64 | [Linux archive](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.0-r1/cortex-0.9.0-r1-x86_64-unknown-linux-gnu.tar.gz) | [Portable installation](docs/guides/CORTEX_0_9_USER_GUIDE.md#run-the-linux-portable-archive) |
+| Use the standalone 0.9.0 CLI on Windows x64 | [Native ZIP and checksums](https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.0-windows) | [Windows CLI and Chocolatey](docs/WINDOWS_CLI.md) |
+| Run the 0.9.0 CLI on Linux x64 | [Linux archive](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.0-r1/cortex-0.9.0-r1-x86_64-unknown-linux-gnu.tar.gz) | [Portable installation](docs/guides/CORTEX_0_9_USER_GUIDE.md#run-the-linux-portable-archive) |
 | Use a separate writer and Codex hooks on Windows | [Windows/WSL kit](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.0-r1/cortex-0.9.0-r1-windows-wsl-x86_64.zip) | [Fresh project setup](docs/guides/CORTEX_0_9_USER_GUIDE.md#start-a-fresh-windows-and-wsl-project) |
 | Build the standalone 0.9.0 CLI | [crtx on crates.io](https://crates.io/crates/crtx/0.9.0) | [Standalone quickstart](docs/QUICKSTART.md) |
 
@@ -45,12 +47,11 @@ under a separate account. This does not encrypt stored data. Keep data
 and backups on private, encrypted storage. Your AI client can send
 returned text to its provider.
 
-## Plugin preview
+## Plugins
 
 Read the [three workflows and limitations](docs/plugins/README.md) before
-trying the Claude Code package. The public files let you inspect the
-integration. Directory approval and the matching binary release are
-separate steps. The [research results](docs/plugins/BENCHMARKS.md) explain
+trying the Claude Code package. It needs the 0.9.3 CLI. No app directory
+has approved either plugin yet. The [research results](docs/plugins/BENCHMARKS.md) explain
 which models and datasets produced the scores.
 
 [Privacy](docs/plugins/PRIVACY.md) · [Terms](docs/plugins/TERMS.md) ·

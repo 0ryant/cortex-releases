@@ -31,7 +31,7 @@ no measured accuracy score. [Read the results and methods](BENCHMARKS.md).
 
 ## Try it with a project
 
-These are **0.9.3 preview instructions**. Directory availability depends on
+These instructions are for **0.9.3**. Directory availability depends on
 each provider's review. Use a disposable store for testing. Only connect
 a current store you can share with the app and its model provider.
 
@@ -67,7 +67,7 @@ or send a report.
 | Symptom | What to check locally |
 | --- | --- |
 | Missing tools | Use a local thread. Verify the plugin is enabled and the matching executable starts. Recheck the explicit store selection and restart. |
-| No answer | Check the workspace. A standalone CLI note and an accepted assistant candidate are both ineligible for human-origin recall. |
+| No answer | Check the workspace and the original source. A short, scoped owner note can appear as an operator assertion without attestation. Approving an assistant note leaves its origin unchanged. |
 | Missing passage | Supply an imported public document ID and exact version. Recorded website pages, private files and unavailable versions stay out of this workflow. |
 | Repeated note | Check whether the returned ID matches the earlier candidate. Duplicate requests can return the same ID. |
 | Vault locked | Check the configured identity and its location on your device. Keep it outside the plugin and store. Never paste it in chat. |

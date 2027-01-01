@@ -74,11 +74,29 @@ reports. See [Privacy](PRIVACY.md) for confidential security and privacy contact
 
 ## What can be recalled
 
-Resume looks for a current, eligible decision backed by human evidence in
-the named workspace. An empty store has none. A standalone CLI operator note is also ineligible. A note captured by the plugin
-retains its unsigned origin after local approval. Review cannot turn it
-into human evidence. For a working trial, use a separate current store with
-a known human decision or import a trusted local backup with
+Resume checks the named workspace for a current decision. To try it,
+choose **one** command for the store your plugin uses. Use fictional text
+because a shell may keep the command in its history.
+
+For an initialized ordinary store, run this in its environment.
+
+```text
+cortex memory note --source operator --domain workspace:ws-checkout -- "Retries reuse the payment key because the gateway deduplicates charges by key."
+```
+
+For an encrypted store, use the same vault and identity settings as the plugin.
+
+```text
+cortex vault note --source operator --domain workspace:ws-checkout -- "Retries reuse the payment key because the gateway deduplicates charges by key."
+```
+
+Ask Resume in `ws-checkout`, “Why do retries reuse the payment key?”
+Keep the decision on one line of at most 220 characters. The result is
+**operator-asserted** and has no independent attestation. Anyone with the
+same local CLI access could make that assertion. Approving a plugin note
+does not turn it into an owner statement. Private High notes stay hidden.
+
+You can also import a trusted local backup with
 `cortex vault create --from-backup`. The import supports current backups
 without Rules. A copied store does not receive later changes or revocations
 from the original. Keep it private and check the source before acting.

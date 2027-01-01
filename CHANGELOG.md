@@ -4,11 +4,30 @@ Use [the downloads table](README.md#choose-a-download) to match a guide
 to the executable you have. The R1 kit, the native Windows ZIP and the
 plugin preview have different requirements.
 
-## 0.9.3 preview · no binary release yet
+## Cortex 0.9.3
+
+Tag `cortex-v0.9.3` ships unsigned prerelease builds for Windows x64 and Linux
+x86-64. Read [how to upgrade](docs/CORTEX_0_9_3.md#upgrade-from-090) before
+opening an existing store.
+
+- **Optional encrypted store.** `cortex vault` creates a separate store for the
+  plugins with SQLCipher, an encrypted event ledger and recovery identities.
+  Ordinary stores stay in plaintext.
+- **Resume your own decisions.** A short decision you record yourself with
+  `cortex memory note --source operator --domain workspace:NAME` can be found
+  by Resume. It is labelled as your assertion, without attestation.
+- **High-sensitivity memories stay hidden** from MCP browsing, search and
+  exact lookup.
+- **Search past sessions** by topic and date with
+  `cortex object context-pack --session-rank`, and turn transcripts into dated
+  turns with `cortex object meeting`.
+- **Stricter remote AI rules.** Claude models must be on an allowed list.
+  Recorded pages go to a remote writer only if you name it in the settings.
+- **Two migrations**, 025 and 026. 0.9.0 refuses an upgraded store.
+
 
 - Algol published the [Claude Code plugin files](plugins/claude/README.md)
-  for inspection. They need a matching 0.9.3 CLI. No directory listing or
-  automatic update accompanies this preview.
+  for inspection. They need the 0.9.3 CLI. No app directory has listed them.
 - [Resume, Inspect and Note](docs/plugins/README.md) cover different jobs.
   Resume checks decisions against human sources. Inspect opens an exact
   public passage. Note queues a suggestion for local review. Acceptance

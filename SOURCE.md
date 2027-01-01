@@ -6,9 +6,10 @@ For the Rust application use the named source ZIP below.
 
 | What you have | Where to look |
 | --- | --- |
+| 0.9.3 Windows or Linux | [Matching source ZIP](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.3/cortex-0.9.3-source.zip), [receipt](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.3/build-receipt.json) and [checksums](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.3/SHA256SUMS). It includes every dependency. Follow `BUILD.md` inside. |
 | 0.9.0 Linux or Windows/WSL R1 | [R1 source and checksums](#cortex-090-r1) |
 | Native 0.9.0 Windows ZIP | [Windows receipt and source mapping](#native-windows) |
-| Claude Code preview | [Plugin files](plugins/claude/README.md). The preview does not bundle an application executable. |
+| Claude Code plugin | [Plugin files](plugins/claude/README.md). The plugin does not bundle an application executable. |
 
 Product development belongs in `0ryant/cortex`. You can access the public
 release archives without access to that repository.
