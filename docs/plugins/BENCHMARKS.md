@@ -6,6 +6,20 @@ On **LongMemEval-S**, Cortex and Claude Sonnet got **all 72 questions about chan
 
 These are our best documented engineering runs from December 2026. Each score measures a particular combination of memory, reader and grader. The plugin packages have no measured accuracy of their own.
 
+## Latest: OmniMemEval, 29 and 30 December 2026
+
+Our three strongest results of six on [OmniMemEval](https://github.com/MemTensor/OmniMemEval), a public test suite for AI memory:
+
+| Test | Cortex with Claude Opus 5.6 | Next best reproduced entry |
+| --- | ---: | ---: |
+| LongMemEval-S | **99.60%** (498 of 500) | 98.40% |
+| LoCoMo | **97.34%** (1,499 of 1,540) | 95.19% |
+| HaluMem Medium | **90.25%** (3,129 of 3,467) | 88.66% |
+
+[Pull request 52](https://github.com/MemTensor/OmniMemEval/pull/52) has all six results, every answer and a script that recomputes the scores. It is still under review, so these are not official board entries yet.
+
+**How to read them.** Cortex found the evidence, Claude Opus 5.6 wrote the answers and GPT-4o mini marked them. Many other entries use a smaller answer model, so this is not a like-for-like ranking. We ran the tests ourselves on 29 and 30 December 2026 with an earlier 0.9.3 benchmark build, not these release files. The LongMemEval-S and LoCoMo questions were also used while we developed Cortex. The comparison is from 31 December 2026 and leaves out scores that vendors published from their own test setups.
+
 ## Remembering conversations
 
 | Test | Correct | Accuracy | Grader |

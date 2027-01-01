@@ -12,6 +12,11 @@ and Linux x86-64. It adds an optional encrypted store and the
 available. Once 0.9.3 opens a 0.9.0 store, 0.9.0 cannot open it again, so
 [back up first](docs/CORTEX_0_9_3.md#upgrade-from-090).
 
+**Benchmarks:** on the public OmniMemEval suite, Cortex with Claude Opus 5.6
+answering scored **99.60%** on LongMemEval-S, **97.34%** on LoCoMo and **90.25%**
+on HaluMem Medium. These are our own runs with an earlier 0.9.3 build and are
+still under review. See [how to read them](docs/CORTEX_0_9_3.md#benchmarks).
+
 ## Choose a download
 
 | What you want to do | Download | Instructions |
@@ -21,6 +26,7 @@ available. Once 0.9.3 opens a 0.9.0 store, 0.9.0 cannot open it again, so
 | Use the standalone 0.9.0 CLI on Windows x64 | [Native ZIP and checksums](https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.0-windows) | [Windows CLI and Chocolatey](docs/WINDOWS_CLI.md) |
 | Run the 0.9.0 CLI on Linux x64 | [Linux archive](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.0-r1/cortex-0.9.0-r1-x86_64-unknown-linux-gnu.tar.gz) | [Portable installation](docs/guides/CORTEX_0_9_USER_GUIDE.md#run-the-linux-portable-archive) |
 | Use a separate writer and Codex hooks on Windows | [Windows/WSL kit](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.0-r1/cortex-0.9.0-r1-windows-wsl-x86_64.zip) | [Fresh project setup](docs/guides/CORTEX_0_9_USER_GUIDE.md#start-a-fresh-windows-and-wsl-project) |
+| Build 0.9.3 from crates.io | [crtx on crates.io](https://crates.io/crates/crtx/0.9.3) | [Build flags](https://crates.io/crates/crtx/0.9.3) |
 | Build the standalone 0.9.0 CLI | [crtx on crates.io](https://crates.io/crates/crtx/0.9.0) | [Standalone quickstart](docs/QUICKSTART.md) |
 
 Check the SHA-256 against the file on the matching release page before

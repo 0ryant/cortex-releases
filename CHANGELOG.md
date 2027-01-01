@@ -24,6 +24,11 @@ opening an existing store.
 - **Stricter remote AI rules.** Claude models must be on an allowed list.
   Recorded pages go to a remote writer only if you name it in the settings.
 - **Two migrations**, 025 and 026. 0.9.0 refuses an upgraded store.
+- **Benchmarks.** On the public OmniMemEval suite, Cortex with Claude Opus 5.6
+  answering scored **99.60%** on LongMemEval-S, **97.34%** on LoCoMo and
+  **90.25%** on HaluMem Medium. We ran these ourselves with an earlier 0.9.3
+  build and they are still under review.
+  [How to read them](docs/CORTEX_0_9_3.md#benchmarks).
 
 
 - Algol published the [Claude Code plugin files](plugins/claude/README.md)

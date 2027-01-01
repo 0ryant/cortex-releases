@@ -14,9 +14,10 @@ it can return a recorded decision with the event behind it. If the evidence
 is missing, you get a gap to investigate. Your next tool can use the same
 local store.
 
-Algol's Cortex research runs reached **98.4% on LongMemEval-S** and
-**96.2% on LoCoMo categories 1–4**. Those figures include familiar questions
-and measure specific research pipelines. See the [scorecards](https://github.com/0ryant/cortex-releases/blob/main/docs/plugins/BENCHMARKS.md)
+On the public OmniMemEval suite, Cortex with Claude Opus 5.6 answering scored
+**99.60% on LongMemEval-S**, **97.34% on LoCoMo** and **90.25% on HaluMem
+Medium**. We ran these ourselves with an earlier 0.9.3 build, partly on familiar
+questions, and [the submission](https://github.com/MemTensor/OmniMemEval/pull/52) is still under review. See the [scorecards](https://github.com/0ryant/cortex-releases/blob/main/docs/plugins/BENCHMARKS.md)
 for the readers, judges, held-out results and LongMemEval-V2 runs.
 Plugin results depend on your store and host.
 
