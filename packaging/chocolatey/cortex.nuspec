@@ -1,35 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>cortex</id>
-    <version>0.9.0</version>
-    <packageSourceUrl>https://github.com/0ryant/cortex-releases/tree/cortex-v0.9.0-windows/packaging/chocolatey</packageSourceUrl>
-    <owners>0ryant</owners>
+    <version>0.9.3</version>
     <title>Cortex CLI for AI agent memory</title>
-    <authors>Ryan Tilcock</authors>
+    <authors>Algol</authors>
+    <owners>0ryant</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/0ryant/cortex-releases/blob/da00cfe0ba36a78a50bda680091028622d07bd28/LICENSE</licenseUrl>
     <projectUrl>https://github.com/0ryant/cortex-releases</projectUrl>
     <iconUrl>https://cdn.jsdelivr.net/gh/0ryant/cortex-releases@da00cfe0ba36a78a50bda680091028622d07bd28/assets/cortex.png</iconUrl>
-    <licenseUrl>https://github.com/0ryant/cortex-releases/blob/da00cfe0ba36a78a50bda680091028622d07bd28/LICENSE</licenseUrl>
-    <requireLicenseAcceptance>false</requireLicenseAcceptance>
-    <projectSourceUrl>https://github.com/0ryant/cortex-releases/blob/main/SOURCE.md</projectSourceUrl>
-    <docsUrl>https://github.com/0ryant/cortex-releases/blob/main/docs/WINDOWS_CLI.md</docsUrl>
-    <bugTrackerUrl>https://github.com/0ryant/cortex-releases/issues</bugTrackerUrl>
-    <tags>cortex crtx windows x64 cli ai-agent agent-memory mcp model-context-protocol codex claude-code cursor project-context durable-memory handoff local-first</tags>
-    <summary>Save project decisions locally, review assistant notes and recall them in Codex, Claude Code or Cursor.</summary>
-    <description><![CDATA[
-Pick up a project in a new coding chat. Cortex can bring back a decision, show which memory supplied it and explain why it was returned. Try it on a staging handoff using a made-up runbook.
+    <description>Pick up a project in a new coding chat. Cortex can bring back a decision, show which memory supplied it and explain why it was returned. Try it on a staging handoff using a made-up runbook.
 
 ## What this package installs
 
-Chocolatey installs the standalone **Cortex 0.9.0 CLI for Windows x64**. It checks the SHA-256 of the Windows release ZIP before extraction and adds a command to PATH. The executable is unsigned. You choose the store and connect each client separately.
+Chocolatey installs the standalone **Cortex 0.9.3 CLI for Windows x64**. It checks the SHA-256 of the Windows release ZIP before extraction and adds a command to PATH. The executable is unsigned. You choose the store and connect each client separately.
 
-**Already running Cortex?** Read the [side-by-side pilot](https://github.com/0ryant/cortex-releases/blob/main/docs/QUICKSTART.md#side-by-side-pilot-for-an-existing-installation) before installing or opening a store. Even a read command can apply migrations. Keep your working executable, data and client settings together.
+**Already running Cortex?** Read the [side-by-side pilot](https://github.com/0ryant/cortex-releases/blob/main/docs/QUICKSTART.md#side-by-side-pilot-for-an-existing-installation) before installing or opening a store. Even a read command can apply migrations. Keep your working executable, data and client settings together. Record later access changes before rollback. Restore with clients disconnected, reapply later revocations and check access before reconnecting.
 
-The [Windows/WSL R1 kit](https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.0-r1) is a separate download with a dedicated writer and Codex hooks. The 0.9.3 plugins and encrypted vault are in development and require a matching preview build. The 0.9.0 stores are plaintext. Keep data and backups on private, encrypted storage.
+## Optional plugin
+
+The optional Cortex plugin connects Claude Code or Codex to a local four-tool server. Check the exact version of a public passage, recall a current human-backed decision, or propose a note for review. Confirm which Cortex connection is active before using another server. Setup and support are in the [plugin guide](https://github.com/0ryant/cortex-releases/blob/main/docs/plugins/README.md).
+
+An ordinary store can contain plaintext. Use `cortex vault --help` to create a separate encrypted plugin store. An encrypted backup leaves the working store unchanged. Keep credentials and customer data out of first trials.
 
 ## Try one decision
 
-For a first installation, open a fresh, non-elevated PowerShell window. Run `Get-Command cortex -All`, `cortex --version` and `cortex --print-config`. Confirm 0.9.0 and fresh paths for `data_dir`, `db_path` and `event_log_path`. If you set `CORTEX_CONFIG`, also check its path under `env`. Verify these settings before running `cortex init` and `cortex doctor --strict`.
+For a first installation, open a fresh, non-elevated PowerShell window. Run `Get-Command cortex -All`, `cortex --version` and `cortex --print-config`. Confirm 0.9.3 and fresh paths for `data_dir`, `db_path` and `event_log_path`. If you set `CORTEX_CONFIG`, also check its path under `env`. Verify these settings before running `cortex init` and `cortex doctor --strict`.
 
 Simulate an assistant proposing a check from the example runbook.
 
@@ -46,14 +43,20 @@ Choose `cortex connect codex`, `cortex connect claude-code` or `cortex connect c
 
 In a fresh chat, ask “Use Cortex to find our decision about staging. Show the memory ID and check it against the current runbook.” Compare the ID to the one you accepted. A connected app can send returned text to its model provider. Keep credentials and customer data out of this trial.
 
-[Windows setup and troubleshooting](https://github.com/0ryant/cortex-releases/blob/main/docs/WINDOWS_CLI.md) · [Standalone quickstart](https://github.com/0ryant/cortex-releases/blob/main/docs/QUICKSTART.md)
-]]></description>
-    <releaseNotes>https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.0-windows</releaseNotes>
+[Windows setup and troubleshooting](https://github.com/0ryant/cortex-releases/blob/main/docs/WINDOWS_CLI.md) · [Standalone quickstart](https://github.com/0ryant/cortex-releases/blob/main/docs/QUICKSTART.md)</description>
+    <summary>Save project decisions locally, review assistant notes and recall them in Codex, Claude Code or Cursor.</summary>
+    <releaseNotes>https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.3</releaseNotes>
+    <tags>cortex crtx windows x64 cli ai-agent agent-memory mcp model-context-protocol codex claude-code cursor project-context durable-memory handoff local-first encrypted-vault citations</tags>
+    <projectSourceUrl>https://github.com/0ryant/cortex-releases/blob/main/SOURCE.md</projectSourceUrl>
+    <packageSourceUrl>https://github.com/0ryant/cortex-releases/tree/cortex-v0.9.3/packaging/chocolatey</packageSourceUrl>
+    <docsUrl>https://github.com/0ryant/cortex-releases/blob/main/docs/WINDOWS_CLI.md</docsUrl>
+    <bugTrackerUrl>https://github.com/0ryant/cortex-releases/issues</bugTrackerUrl>
     <dependencies>
-      <dependency id="vcredist140" version="[14.51.36247,)" />
+      <dependency id="vcredist140" version="14.51.36247" />
     </dependencies>
   </metadata>
   <files>
     <file src="tools\chocolateyinstall.ps1" target="tools" />
+    <file src="tools\cortex.png" target="tools" />
   </files>
 </package>
