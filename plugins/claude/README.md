@@ -26,7 +26,7 @@ Plugin results depend on your store and host.
 
 ## Before enabling
 
-You need **Cortex CLI 0.9.3**, installed separately, on the path seen by
+You need **Cortex CLI 0.9.4**, installed separately, on the path seen by
 Claude Code. This plugin does not install the CLI or a model. Check that
 `cortex --version` identifies the intended build and that
 `cortex serve --help` lists the `plugin` profile. Use a verified binary from

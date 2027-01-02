@@ -2,7 +2,7 @@
 
 Use this guide for **standalone Cortex 0.9.0 on Windows x64**. Try an invented release decision, then see if your next chat can find it.
 
-The native ZIP includes the CLI and MCP server. For 0.9.3, which adds the plugins and an optional encrypted vault, use the [0.9.3 guide](CORTEX_0_9_3.md). The 0.9.0 store is plaintext. Choose a private, encrypted location.
+The native ZIP includes the CLI and MCP server. For 0.9.4, which adds the plugins and an optional encrypted vault, use the [0.9.4 guide](CORTEX_0_9_4.md). The 0.9.0 store is plaintext. Choose a private, encrypted location.
 
 ## Install the native CLI
 

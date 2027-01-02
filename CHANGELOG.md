@@ -4,6 +4,17 @@ Use [the downloads table](README.md#choose-a-download) to match a guide
 to the executable you have. The R1 kit, the native Windows ZIP and the
 plugin preview have different requirements.
 
+## Cortex 0.9.4
+
+Tag `cortex-v0.9.4` ships unsigned prerelease builds for Windows x64 and Linux
+x86-64.
+
+- **Cortex builds on macOS.** 0.9.3 does not compile there, so
+  `cargo install crtx --version 0.9.3` fails. There is no macOS download. See
+  [how to install on macOS](docs/CORTEX_0_9_4.md#install-on-macos).
+- Nothing else in the program changed. Stores and vaults from 0.9.3 open
+  without a migration.
+
 ## Cortex 0.9.3
 
 Tag `cortex-v0.9.3` ships unsigned prerelease builds for Windows x64 and Linux

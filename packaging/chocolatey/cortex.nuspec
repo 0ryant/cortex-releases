@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>cortex</id>
-    <version>0.9.3</version>
+    <version>0.9.4</version>
     <title>Cortex CLI for AI agent memory</title>
     <authors>Algol</authors>
     <owners>0ryant</owners>
@@ -14,7 +14,7 @@
 
 ## What this package installs
 
-Chocolatey installs the standalone **Cortex 0.9.3 CLI for Windows x64**. It checks the SHA-256 of the Windows release ZIP before extraction and adds a command to PATH. The executable is unsigned. You choose the store and connect each client separately.
+Chocolatey installs the standalone **Cortex 0.9.4 CLI for Windows x64**. It checks the SHA-256 of the Windows release ZIP before extraction and adds a command to PATH. The executable is unsigned. You choose the store and connect each client separately.
 
 **Already running Cortex?** Read the [side-by-side pilot](https://github.com/0ryant/cortex-releases/blob/main/docs/QUICKSTART.md#side-by-side-pilot-for-an-existing-installation) before installing or opening a store. Even a read command can apply migrations. Keep your working executable, data and client settings together. Record later access changes before rollback. Restore with clients disconnected, reapply later revocations and check access before reconnecting.
 
@@ -26,7 +26,7 @@ An ordinary store can contain plaintext. Use `cortex vault --help` to create a s
 
 ## Try one decision
 
-For a first installation, open a fresh, non-elevated PowerShell window. Run `Get-Command cortex -All`, `cortex --version` and `cortex --print-config`. Confirm 0.9.3 and fresh paths for `data_dir`, `db_path` and `event_log_path`. If you set `CORTEX_CONFIG`, also check its path under `env`. Verify these settings before running `cortex init` and `cortex doctor --strict`.
+For a first installation, open a fresh, non-elevated PowerShell window. Run `Get-Command cortex -All`, `cortex --version` and `cortex --print-config`. Confirm 0.9.4 and fresh paths for `data_dir`, `db_path` and `event_log_path`. If you set `CORTEX_CONFIG`, also check its path under `env`. Verify these settings before running `cortex init` and `cortex doctor --strict`.
 
 Simulate an assistant proposing a check from the example runbook.
 
@@ -45,10 +45,10 @@ In a fresh chat, ask “Use Cortex to find our decision about staging. Show the 
 
 [Windows setup and troubleshooting](https://github.com/0ryant/cortex-releases/blob/main/docs/WINDOWS_CLI.md) · [Standalone quickstart](https://github.com/0ryant/cortex-releases/blob/main/docs/QUICKSTART.md)</description>
     <summary>Save project decisions locally, review assistant notes and recall them in Codex, Claude Code or Cursor.</summary>
-    <releaseNotes>https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.3</releaseNotes>
+    <releaseNotes>https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.4</releaseNotes>
     <tags>cortex crtx windows x64 cli ai-agent agent-memory mcp model-context-protocol codex claude-code cursor project-context durable-memory handoff local-first encrypted-vault citations</tags>
     <projectSourceUrl>https://github.com/0ryant/cortex-releases/blob/main/SOURCE.md</projectSourceUrl>
-    <packageSourceUrl>https://github.com/0ryant/cortex-releases/tree/cortex-v0.9.3/packaging/chocolatey</packageSourceUrl>
+    <packageSourceUrl>https://github.com/0ryant/cortex-releases/tree/cortex-v0.9.4/packaging/chocolatey</packageSourceUrl>
     <docsUrl>https://github.com/0ryant/cortex-releases/blob/main/docs/WINDOWS_CLI.md</docsUrl>
     <bugTrackerUrl>https://github.com/0ryant/cortex-releases/issues</bugTrackerUrl>
     <dependencies>

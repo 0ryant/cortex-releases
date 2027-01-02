@@ -1,7 +1,7 @@
 {
   "name": "cortex",
   "displayName": "Cortex",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "description": "Pick up a project where you left it. Find a recorded decision, verify a cited passage and leave a note for review in your local Cortex store.",
   "author": {
     "name": "Algol"

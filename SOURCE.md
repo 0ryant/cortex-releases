@@ -6,6 +6,7 @@ For the Rust application use the named source ZIP below.
 
 | What you have | Where to look |
 | --- | --- |
+| 0.9.4 Windows or Linux | [Matching source ZIP](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.4/cortex-0.9.4-source.zip), [receipt](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.4/build-receipt.json) and [checksums](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.4/SHA256SUMS). It includes every dependency. Follow `BUILD.md` inside. |
 | 0.9.3 Windows or Linux | [Matching source ZIP](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.3/cortex-0.9.3-source.zip), [receipt](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.3/build-receipt.json) and [checksums](https://github.com/0ryant/cortex-releases/releases/download/cortex-v0.9.3/SHA256SUMS). It includes every dependency. Follow `BUILD.md` inside. |
 | 0.9.0 Linux or Windows/WSL R1 | [R1 source and checksums](#cortex-090-r1) |
 | Native 0.9.0 Windows ZIP | [Windows receipt and source mapping](#native-windows) |

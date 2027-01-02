@@ -31,12 +31,12 @@ no measured accuracy score. [Read the results and methods](BENCHMARKS.md).
 
 ## Try it with a project
 
-These instructions are for **0.9.3**. Directory availability depends on
+These instructions are for **0.9.4**. Directory availability depends on
 each provider's review. Use a disposable store for testing. Only connect
 a current store you can share with the app and its model provider.
 
 1. **Choose a store.** The Windows x64 ChatGPT and Codex package includes
-   the server. Claude Code needs a matching Cortex 0.9.3 executable on
+   the server. Claude Code needs a matching Cortex 0.9.4 executable on
    its path. Start with the setup instructions in the package. An ordinary
    store is plaintext. The optional encrypted vault needs a separate key.
    Keep the key outside chat, the plugin, its data folder and the store.

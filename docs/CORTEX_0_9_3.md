@@ -1,5 +1,8 @@
 # Install or upgrade to Cortex 0.9.3
 
+**0.9.4 replaces this version.** It is the same program with a fix for
+building on macOS. Use the [0.9.4 guide](CORTEX_0_9_4.md) for a new install.
+
 Cortex 0.9.3 is an **unsigned prerelease** for Windows x64 and Linux x86-64.
 Download it from the [0.9.3 release page](https://github.com/0ryant/cortex-releases/releases/tag/cortex-v0.9.3).
 

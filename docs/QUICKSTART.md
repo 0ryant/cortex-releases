@@ -6,7 +6,7 @@ Try a handoff with one invented project decision. You can check the result in th
 | --- | --- |
 | Standalone 0.9.0, below | Local CLI and optional MCP server. [Windows ZIP](WINDOWS_CLI.md) or [Linux R1 archive](guides/CORTEX_0_9_USER_GUIDE.md#run-the-linux-portable-archive) if you prefer a ready-made binary. |
 | [0.9.0 setup guide](guides/CORTEX_0_9_USER_GUIDE.md) | A separate Windows/WSL R1 project store, dedicated writer and optional Codex hooks. |
-| [0.9.3 prerelease](CORTEX_0_9_3.md) | Windows and Linux builds with the plugins and the optional encrypted store. |
+| [0.9.4 prerelease](CORTEX_0_9_4.md) | Windows and Linux builds with the plugins and the optional encrypted store. |
 
 Both 0.9.0 setups store data in plaintext. Use private, encrypted storage. A connected app can pass retrieved text to its model provider. Keep customer information, keys and credentials out of this trial.
 

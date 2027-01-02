@@ -1,6 +1,6 @@
 # Cortex plugin privacy policy
 
-**Cortex 0.9.3 · 27 December 2026**
+**Cortex 0.9.4 · 27 December 2026**
 
 Published by Algol and maintained by Ryan Tilcock.
 
